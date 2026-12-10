@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Skill-Shift & AI-Resilience Live Index (2027)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    body { background: #070B14; color: #F8FAFC; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .glass { background: rgba(17, 24, 39, 0.85); border: 1px solid rgba(51, 65, 85, 0.65); }
+    .chip { transition: all 0.15s ease; }
+    .chip-active { background: #10B981 !important; color: #052E16 !important; border-color: #10B981 !important; font-weight: 600; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="max-w-7xl mx-auto px-4 py-7">
+    <!-- Top Header -->
+    <header class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 pb-6 border-b border-slate-800">
+      <div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="liveBadgeText">Loading live global feed...</span>
+          </span>
+          <button onclick="toggleModal(true)" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700">
+            How It Works
+          </button>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-extrabold mt-2.5 bg-gradient-to-r from-emerald-400 via-sky-400 to-indigo-400 bg-clip-text text-transparent">
+          Global Skill-Shift & AI-Resilience Index
+        </h1>
+        <p class="text-slate-400 text-sm mt-1">
+          Check your 2027 Career Resilience Score, match live global tech jobs, and download your shareable Skill DNA Card.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="regionSelect" onchange="onRegionChange()"
+          class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 text-slate-200 border border-slate-700 focus:outline-none focus:border-sky-400">
+          <option value="US">Global / US ($K USD)</option>
+          <option value="IN">India (₹ LPA)</option>
+          <option value="EU">Europe (€K EUR)</option>
+        </select>
+        <button id="tabBtnEval" onclick="switchTab('eval')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-500 text-slate-950">
+          Check My Resilience
+        </button>
+        <button id="tabBtnIndex" onclick="switchTab('index')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700">
+          Live Global Index
+        </button>
+      </div>
+    </header>
+
+    <!-- TAB 1: Evaluator + Live Matching Jobs -->
+    <section id="tabEval" class="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Panel -->
+      <div class="lg:col-span-5 glass rounded-2xl p-6 space-y-5 h-fit">
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Your Name (for Viral Card)</label>
+          <input id="userName" type="text" value="Ravi Shankar Kumar" oninput="recompute()"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-emerald-400" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Target Role</label>
+          <select id="targetRole" onchange="recompute()"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-slate-100 focus:outline-none focus:border-emerald-400"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+            Upload Resume PDF (100% Private — Parsed in Browser)
+          </label>
+          <input id="resumePdf" type="file" accept="application/pdf" onchange="handlePdfUpload(event)"
+            class="w-full text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-500/20 file:text-sky-300 hover:file:bg-sky-500/30" />
+          <p id="pdfStatus" class="text-xs text-emerald-400 mt-1.5 hidden"></p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-xs font-semibold uppercase tracking-wider text-slate-400">Select Your Skills</label>
+            <span id="selectedCount" class="text-xs text-sky-400 font-semibold">0 selected</span>
+          </div>
+          <div id="skillChips" class="flex flex-wrap gap-2 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="glass rounded-2xl p-4">
+            <p class="text-xs uppercase tracking-wider text-slate-400">Career Resilience</p>
+            <p id="metricScore" class="text-3xl font-extrabold text-emerald-400 mt-1">-- / 100</p>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <p class="text-xs uppercase tracking-wider text-slate-400">Role Alignment</p>
+            <p id="metricMatch" class="text-3xl font-extrabold text-sky-400 mt-1">--%</p>
+          </div>
+          <div class="glass rounded-2xl p-4">
+            <p class="text-xs uppercase tracking-wider text-slate-400">Archetype</p>
+            <p id="metricArchetype" class="text-lg font-bold text-indigo-300 mt-2">--</p>
+          </div>
+        </div>
+
+        <div class="glass rounded-2xl p-5">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-sky-400 mb-3">Next Highest-ROI Skills to Unlock</h2>
+          <div id="roiList" class="grid grid-cols-1 md:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- Live Matching Jobs -->
+        <div class="glass rounded-2xl p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-emerald-400">Top Live Global Jobs Matching Your Stack</h2>
+            <span id="liveJobsCountBadge" class="text-xs text-slate-400"></span>
+          </div>
+          <div id="matchingJobsList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Viral Card -->
+        <div class="glass rounded-2xl p-5 flex flex-col md:flex-row items-center gap-6">
+          <canvas id="dnaCanvas" width="1080" height="1080" class="w-60 h-60 rounded-2xl border border-slate-700 shadow-xl"></canvas>
+          <div class="space-y-3 text-center md:text-left">
+            <h3 class="text-lg font-bold text-slate-100">Your Shareable 2027 Skill DNA Card</h3>
+            <p class="text-sm text-slate-400">
+              1080×1080 PNG generated locally in your browser. Download & share your score on LinkedIn or X.
+            </p>
+            <div class="flex flex-wrap justify-center md:justify-start gap-2">
+              <button onclick="downloadCard()"
+                class="px-4 py-2.5 rounded-xl font-semibold text-xs bg-gradient-to-r from-emerald-500 to-sky-500 text-slate-950 hover:opacity-90">
+                Download PNG Card
+              </button>
+              <button onclick="shareOnLinkedIn()"
+                class="px-4 py-2.5 rounded-xl font-semibold text-xs bg-blue-600 text-white hover:bg-blue-500">
+                Share on LinkedIn
+              </button>
+              <button onclick="shareOnX()"
+                class="px-4 py-2.5 rounded-xl font-semibold text-xs bg-slate-800 text-slate-100 border border-slate-700 hover:bg-slate-700">
+                Post on X
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: Live Global Index -->
+    <section id="tabIndex" class="mt-7 hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass rounded-2xl p-4"><div id="barChart" class="w-full h-[460px]"></div></div>
+        <div class="glass rounded-2xl p-4"><div id="scatterChart" class="w-full h-[460px]"></div></div>
+      </div>
+
+      <div class="glass rounded-2xl p-5 overflow-x-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <h2 class="text-base font-bold text-slate-100">Complete Global Skill-Shift Table (ML Forecasted)</h2>
+          <input id="tableSearch" type="text" placeholder="Search skill or category..." oninput="renderTable()"
+            class="px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200 focus:outline-none focus:border-sky-400" />
+        </div>
+        <table class="w-full text-sm text-left">
+          <thead class="text-xs uppercase text-slate-400 border-b border-slate-800">
+            <tr>
+              <th class="py-2.5 px-3">Skill</th>
+              <th class="py-2.5 px-3">Category</th>
+              <th class="py-2.5 px-3">Live Mentions</th>
+              <th class="py-2.5 px-3">6M Growth</th>
+              <th class="py-2.5 px-3">6M Forecast</th>
+              <th class="py-2.5 px-3">Est. Salary</th>
+              <th class="py-2.5 px-3">Resilience</th>
+              <th class="py-2.5 px-3">Tier</th>
+            </tr>
+          </thead>
+          <tbody id="indexTableBody" class="divide-y divide-slate-800/70"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="mt-12 pt-6 border-t border-slate-800 text-center text-xs text-slate-500">
+      Global Skill-Shift & AI-Resilience Live Index • Auto-updated daily via GitHub Actions • Live Public APIs (Remotive, RemoteOK, Arbeitnow, HN) blended with calibrated 24-month market benchmarks.
+    </footer>
+  </div>
+
+  <!-- Methodology Modal -->
+  <div id="methodModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="glass rounded-2xl max-w-xl w-full p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-slate-100">Methodology & Data Transparency</h3>
+        <button onclick="toggleModal(false)" class="text-slate-400 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="text-sm text-slate-300 space-y-2.5">
+        <p><strong>1. Live Job Ingestion:</strong> A daily GitHub Actions pipeline pulls fresh global tech listings from public APIs (Remotive, RemoteOK, Arbeitnow, Hacker News) and extracts standardized skills via NLP alias matching.</p>
+        <p><strong>2. Time-Series Forecasting:</strong> A lag-feature Gradient Boosting Regressor forecasts 6-month demand velocity on a 24-month calibrated market panel anchored by live API counts and RemoteOK salary observations.</p>
+        <p><strong>3. Resilience Formula:</strong> <code class="text-emerald-400">0.45 × Demand Velocity + 0.30 × Salary Premium + 0.25 × (1 − AI Exposure)</code>.</p>
+        <p><strong>4. Privacy:</strong> Resume PDF parsing runs 100% locally in your browser using PDF.js—your resume never leaves your device.</p>
+      </div>
+      <div class="text-right">
+        <button onclick="toggleModal(false)" class="px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500 text-slate-950">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+    }
+
+    let INDEX_DATA = [];
+    let ROLES = {};
+    let TAXONOMY = {};
+    let LIVE_JOBS = [];
+    let META = {};
+    let REGION = "US";
+    let SELECTED = new Set(["Python", "SQL", "Pandas / NumPy", "Scikit-learn", "C++"]);
+    let LAST_RESULT = null;
+    let CHARTS_RENDERED = false;
+
+    function formatSalary(usdK) {
+      if (REGION === "IN") {
+        // Calibrated India tech LPA parity (~0.18x US $K nominal -> e.g., $140K US ~ ₹25 LPA)
+        const lpa = Math.round(usdK * 0.18 * 10) / 10;
+        return `₹${lpa} LPA`;
+      }
+      if (REGION === "EU") {
+        const eurK = Math.round(usdK * 0.72);
+        return `€${eurK}K`;
+      }
+      return `$${Math.round(usdK)}K`;
+    }
+
+    function toggleModal(show) {
+      const m = document.getElementById("methodModal");
+      m.classList.toggle("hidden", !show);
+      m.classList.toggle("flex", show);
+    }
+
+    async function init() {
+      const resp = await fetch("./data/skill_index.json");
+      const payload = await resp.json();
+      META = payload;
+      INDEX_DATA = payload.index || [];
+      ROLES = payload.roles || {};
+      TAXONOMY = payload.taxonomy || {};
+
+      try {
+        const jResp = await fetch("./data/live_jobs.json");
+        if (jResp.ok) {
+          const jData = await jResp.json();
+          LIVE_JOBS = jData.jobs || [];
+        }
+      } catch (_) {}
+
+      const sources = (payload.sources_active && payload.sources_active.length) ? payload.sources_active.join(", ") : "Live APIs";
+      const mapeTxt = payload.model_mape_pct ? ` • Model MAPE ${payload.model_mape_pct}%` : "";
+      document.getElementById("liveBadgeText").textContent =
+        `Live • Updated ${payload.generated_at || "Today"} • ${LIVE_JOBS.length || payload.live_jobs_sampled || 0} Global Jobs (${sources})${mapeTxt}`;
+
+      const roleSel = document.getElementById("targetRole");
+      Object.keys(ROLES).forEach(r => {
+        const opt = document.createElement("option");
+        opt.value = r;
+        opt.textContent = r;
+        roleSel.appendChild(opt);
+      });
+
+      renderChips();
+      recompute();
+      renderTable();
+    }
+
+    function onRegionChange() {
+      REGION = document.getElementById("regionSelect").value;
+      recompute();
+      renderTable();
+      if (CHARTS_RENDERED) renderCharts();
+    }
+
+    function switchTab(tab) {
+      document.getElementById("tabEval").classList.toggle("hidden", tab !== "eval");
+      document.getElementById("tabIndex").classList.toggle("hidden", tab !== "index");
+      document.getElementById("tabBtnEval").className = tab === "eval"
+        ? "px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-500 text-slate-950"
+        : "px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700";
+      document.getElementById("tabBtnIndex").className = tab === "index"
+        ? "px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-500 text-slate-950"
+        : "px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700";
+
+      if (tab === "index" && !CHARTS_RENDERED) {
+        renderCharts();
+        CHARTS_RENDERED = true;
+      }
+    }
+
+    function renderChips() {
+      const wrap = document.getElementById("skillChips");
+      wrap.innerHTML = "";
+      [...INDEX_DATA].map(d => d.skill).sort().forEach(sk => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = sk;
+        btn.className = "chip px-3 py-1.5 rounded-full text-xs border border-slate-700 bg-slate-900 text-slate-300 hover:border-emerald-400" + (SELECTED.has(sk) ? " chip-active" : "");
+        btn.onclick = () => {
+          if (SELECTED.has(sk)) SELECTED.delete(sk);
+          else SELECTED.add(sk);
+          renderChips();
+          recompute();
+        };
+        wrap.appendChild(btn);
+      });
+      document.getElementById("selectedCount").textContent = `${SELECTED.size} selected`;
+    }
+
+    async function handlePdfUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const status = document.getElementById("pdfStatus");
+      status.classList.remove("hidden");
+      status.textContent = "Parsing resume locally in browser...";
+
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      let fullText = "";
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        fullText += " " + content.items.map(it => it.str).join(" ");
+      }
+
+      const lower = " " + fullText.toLowerCase().replace(/[^a-z0-9+#/.\s-]/g, " ") + " ";
+      const matched = [];
+      for (const [skillName, meta] of Object.entries(TAXONOMY)) {
+        for (const alias of meta.aliases) {
+          const esc = alias.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          if (new RegExp(`(?<![a-z0-9])${esc}(?![a-z0-9])`).test(lower)) {
+            matched.push(skillName);
+            break;
+          }
+        }
+      }
+
+      if (matched.length > 0) {
+        SELECTED = new Set(matched);
+        status.textContent = `Extracted ${matched.length} skills from your resume!`;
+        renderChips();
+        recompute();
+      } else {
+        status.textContent = "No known tech skills detected in PDF. Please pick skills manually.";
+      }
+    }
+
+    function cosineSim(a, b) {
+      let dot = 0, na = 0, nb = 0;
+      for (let i = 0; i < a.length; i++) { dot += a[i] * b[i]; na += a[i] * a[i]; nb += b[i] * b[i]; }
+      return (na === 0 || nb === 0) ? 0 : dot / (Math.sqrt(na) * Math.sqrt(nb));
+    }
+
+    function renderMatchingJobs(validSkills) {
+      const wrap = document.getElementById("matchingJobsList");
+      const badge = document.getElementById("liveJobsCountBadge");
+      if (!LIVE_JOBS.length) {
+        badge.textContent = "Run daily workflow to populate live jobs";
+        wrap.innerHTML = `<p class="text-xs text-slate-400">Live job listings will appear here right after the GitHub Actions workflow runs.</p>`;
+        return;
+      }
+
+      const userSet = new Set(validSkills);
+      const scored = LIVE_JOBS.map(j => {
+        const overlap = (j.skills || []).filter(s => userSet.has(s));
+        const pct = j.skills && j.skills.length ? Math.round((overlap.length / j.skills.length) * 100) : 0;
+        return { ...j, overlap, match_pct: pct };
+      }).filter(j => j.overlap.length > 0).sort((a, b) => b.overlap.length - a.overlap.length || b.match_pct - a.match_pct).slice(0, 5);
+
+      badge.textContent = `${LIVE_JOBS.length} live postings scanned`;
+      if (!scored.length) {
+        wrap.innerHTML = `<p class="text-xs text-slate-400">Select more skills to see matching live global jobs.</p>`;
+        return;
+      }
+
+      wrap.innerHTML = scored.map(j => `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-xl bg-slate-900/90 border border-slate-800 p-3.5 hover:border-emerald-500/40">
+          <div>
+            <p class="font-semibold text-sm text-slate-100">${j.title}</p>
+            <p class="text-xs text-slate-400 mt-0.5">${j.company} • ${j.location} • <span class="text-sky-400">${j.source}</span></p>
+            <p class="text-xs text-emerald-400 mt-1">Matched: ${j.overlap.join(", ")}</p>
+          </div>
+          <a href="${j.url}" target="_blank" rel="noopener noreferrer"
+            class="shrink-0 px-3.5 py-2 rounded-lg text-xs font-semibold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500 hover:text-slate-950 text-center">
+            Apply Now →
+          </a>
+        </div>
+      `).join("");
+    }
+
+    function recompute() {
+      const role = document.getElementById("targetRole").value || "Data Scientist";
+      const userName = document.getElementById("userName").value.trim() || "Tech Builder";
+      const roleSkills = ROLES[role] || [];
+      const allSkills = INDEX_DATA.map(d => d.skill);
+      const map = Object.fromEntries(INDEX_DATA.map(d => [d.skill, d]));
+
+      const valid = [...SELECTED].filter(s => map[s]);
+      const roleVec = allSkills.map(s => roleSkills.includes(s) ? map[s].resilience_score : 0);
+      const userVec = allSkills.map(s => valid.includes(s) ? map[s].resilience_score : 0);
+
+      const baseMatch = valid.length ? cosineSim(userVec, roleVec) * 100 : 0;
+      const avgRes = valid.length ? valid.reduce((acc, s) => acc + map[s].resilience_score, 0) / valid.length : 0;
+      const careerScore = Math.round((0.65 * avgRes + 0.35 * baseMatch) * 10) / 10;
+
+      const archetype = careerScore >= 78 ? "AI-Native Architect"
+        : careerScore >= 62 ? "Future-Proof Builder"
+        : careerScore >= 45 ? "Transitional Technologist"
+        : "High-Urgency Upskiller";
+
+      const recs = roleSkills.filter(s => !valid.includes(s)).map(cand => {
+        const simSkills = [...valid, cand];
+        const simVec = allSkills.map(s => simSkills.includes(s) ? map[s].resilience_score : 0);
+        const lift = Math.round((cosineSim(simVec, roleVec) * 100 - baseMatch) * 100) / 100;
+        const roi = Math.round((0.55 * lift + 0.25 * (map[cand].resilience_score / 10) + 0.20 * (map[cand].avg_salary_k / 20)) * 100) / 100;
+        return { skill: cand, match_lift_pct: lift, resilience_score: map[cand].resilience_score, avg_salary_k: map[cand].avg_salary_k, roi_index: roi };
+      }).sort((a, b) => b.roi_index - a.roi_index).slice(0, 3);
+
+      const breakdown = valid.map(s => map[s]).sort((a, b) => b.resilience_score - a.resilience_score);
+
+      document.getElementById("metricScore").textContent = `${careerScore.toFixed(1)} / 100`;
+      document.getElementById("metricMatch").textContent = `${baseMatch.toFixed(1)}%`;
+      document.getElementById("metricArchetype").textContent = archetype;
+
+      document.getElementById("roiList").innerHTML = recs.length ? recs.map(r => `
+        <div class="rounded-xl bg-slate-900/90 border border-slate-800 p-3.5">
+          <p class="font-bold text-slate-100 text-sm">${r.skill}</p>
+          <p class="text-xs text-emerald-400 font-semibold mt-1">+${r.match_lift_pct}% Role Match</p>
+          <p class="text-xs text-slate-400 mt-1">Resilience: ${r.resilience_score} • ${formatSalary(r.avg_salary_k)}</p>
+        </div>
+      `).join("") : `<p class="text-sm text-emerald-400 col-span-3">Your stack covers all core skills for ${role}!</p>`;
+
+      renderMatchingJobs(valid);
+
+      LAST_RESULT = {
+        userName, role, careerScore,
+        roleMatch: Math.round(baseMatch * 10) / 10,
+        archetype,
+        topSkill: breakdown[0] ? breakdown[0].skill : "N/A",
+        breakdown: breakdown.slice(0, 4),
+        recs
+      };
+      drawDnaCard(LAST_RESULT);
+    }
+
+    function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.stroke(); }
+    }
+
+    function drawDnaCard(d) {
+      const c = document.getElementById("dnaCanvas");
+      const ctx = c.getContext("2d");
+      const W = 1080, H = 1080;
+
+      ctx.fillStyle = "#0B1120"; ctx.fillRect(0, 0, W, H);
+      ctx.fillStyle = "#10B981"; ctx.fillRect(0, 0, W, 14);
+      ctx.fillStyle = "#3B82F6"; ctx.fillRect(0, H - 14, W, 14);
+      roundRect(ctx, 54, 54, W - 108, H - 108, 32, "#111827", "#1F2937");
+
+      ctx.fillStyle = "#10B981"; ctx.font = "bold 24px Inter, sans-serif";
+      ctx.fillText("GLOBAL SKILL-SHIFT INDEX  |  2027 LIVE REPORT", 96, 122);
+      ctx.fillStyle = "#F9FAFB"; ctx.font = "bold 46px Inter, sans-serif";
+      ctx.fillText(d.userName.slice(0, 28), 96, 182);
+      ctx.fillStyle = "#9CA3AF"; ctx.font = "26px Inter, sans-serif";
+      ctx.fillText(`Target Role: ${d.role}  •  ${d.archetype}`, 96, 228);
+
+      const scCol = d.careerScore >= 70 ? "#10B981" : (d.careerScore >= 50 ? "#F59E0B" : "#EF4444");
+      roundRect(ctx, 96, 265, W - 192, 220, 24, "#0F172A", scCol);
+      ctx.fillStyle = "#94A3B8"; ctx.font = "bold 24px Inter, sans-serif";
+      ctx.fillText("CAREER RESILIENCE SCORE", 134, 314);
+      ctx.fillStyle = scCol; ctx.font = "bold 124px Inter, sans-serif";
+      ctx.fillText(d.careerScore.toFixed(1), 134, 444);
+      ctx.fillStyle = "#64748B"; ctx.font = "bold 44px Inter, sans-serif";
+      ctx.fillText("/ 100", 440, 440);
+
+      ctx.fillStyle = "#94A3B8"; ctx.font = "bold 24px Inter, sans-serif";
+      ctx.fillText("ROLE ALIGNMENT", 640, 338);
+      ctx.fillStyle = "#38BDF8"; ctx.font = "bold 48px Inter, sans-serif";
+      ctx.fillText(`${d.roleMatch}%`, 640, 396);
+      ctx.fillStyle = "#E2E8F0"; ctx.font = "22px Inter, sans-serif";
+      ctx.fillText(`Strongest: ${d.topSkill}`, 640, 442);
+
+      ctx.fillStyle = "#94A3B8"; ctx.font = "bold 24px Inter, sans-serif";
+      ctx.fillText("YOUR VERIFIED SKILL SIGNAL", 96, 542);
+
+      let y = 568;
+      d.breakdown.forEach(item => {
+        const tCol = item.status_tier === "Booming" ? "#10B981" : (item.status_tier === "Stable" ? "#3B82F6" : "#EF4444");
+        roundRect(ctx, 96, y, W - 192, 56, 14, "#1E293B", null);
+        ctx.fillStyle = "#F8FAFC"; ctx.font = "26px Inter, sans-serif";
+        ctx.fillText(item.skill, 120, y + 37);
+        ctx.fillStyle = tCol; ctx.font = "bold 22px Inter, sans-serif";
+        ctx.fillText(item.status_tier, 620, y + 36);
+        ctx.fillStyle = "#F8FAFC"; ctx.font = "bold 26px Inter, sans-serif";
+        ctx.fillText(`${Math.round(item.resilience_score)}`, 890, y + 37);
+        y += 68;
+      });
+
+      ctx.fillStyle = "#38BDF8"; ctx.font = "bold 24px Inter, sans-serif";
+      ctx.fillText("NEXT HIGHEST-ROI SKILLS TO UNLOCK", 96, 876);
+      ctx.fillStyle = "#F1F5F9"; ctx.font = "22px Inter, sans-serif";
+      const recLine = d.recs.length ? d.recs.map(r => `+${r.skill} (+${r.match_lift_pct}%)`).join("   •   ") : "Stack fully aligned!";
+      ctx.fillText(recLine.slice(0, 74), 96, 916);
+
+      ctx.fillStyle = "#64748B"; ctx.font = "20px Inter, sans-serif";
+      ctx.fillText("Check yours free -> global-skill-shift-index.web.app", 96, 984);
+    }
+
+    function downloadCard() {
+      const link = document.createElement("a");
+      link.download = "skill_dna_card_2027.png";
+      link.href = document.getElementById("dnaCanvas").toDataURL("image/png");
+      link.click();
+    }
+
+    function shareOnLinkedIn() {
+      const url = encodeURIComponent(window.location.href);
+      window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`, "_blank");
+    }
+
+    function shareOnX() {
+      const score = LAST_RESULT ? LAST_RESULT.careerScore : "--";
+      const role = LAST_RESULT ? LAST_RESULT.role : "Tech";
+      const text = encodeURIComponent(`My 2027 Career Resilience Score for ${role} is ${score}/100! Check your stack & live matching global jobs free here:`);
+      const url = encodeURIComponent(window.location.href);
+      window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, "_blank");
+    }
+
+    function renderCharts() {
+      const topBottom = [...INDEX_DATA.slice(0, 10), ...INDEX_DATA.slice(-6)].sort((a, b) => a.resilience_score - b.resilience_score);
+      const colors = topBottom.map(d => d.status_tier === "Booming" ? "#10B981" : (d.status_tier === "Stable" ? "#3B82F6" : "#EF4444"));
+
+      Plotly.newPlot("barChart", [{
+        type: "bar", orientation: "h",
+        x: topBottom.map(d => d.resilience_score),
+        y: topBottom.map(d => d.skill),
+        marker: { color: colors }
+      }], {
+        title: { text: "Top Booming vs. At-Risk Skills (Resilience 0–100)", font: { color: "#F8FAFC", size: 15 } },
+        paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+        font: { color: "#CBD5E1" }, margin: { l: 150, r: 20, t: 45, b: 40 }
+      }, { responsive: true });
+
+      const yVals = INDEX_DATA.map(d => REGION === "IN" ? Math.round(d.avg_salary_k * 0.18 * 10) / 10 : (REGION === "EU" ? Math.round(d.avg_salary_k * 0.72) : d.avg_salary_k));
+      const yTitle = REGION === "IN" ? "Est. India Salary (₹ LPA)" : (REGION === "EU" ? "Est. Europe Salary (€K)" : "Avg Global Salary ($K USD)");
+
+      Plotly.newPlot("scatterChart", [{
+        type: "scatter", mode: "markers+text",
+        x: INDEX_DATA.map(d => d.hist_6m_growth_pct),
+        y: yVals,
+        text: INDEX_DATA.map(d => d.skill),
+        textposition: "top center", textfont: { size: 9, color: "#CBD5E1" },
+        marker: {
+          size: INDEX_DATA.map(d => Math.max(10, Math.min(34, Math.sqrt(d.current_job_volume) / 3))),
+          color: INDEX_DATA.map(d => d.status_tier === "Booming" ? "#10B981" : (d.status_tier === "Stable" ? "#3B82F6" : "#EF4444")),
+          opacity: 0.85
+        }
+      }], {
+        title: { text: `6M Demand Growth (%) vs. ${yTitle}`, font: { color: "#F8FAFC", size: 15 } },
+        xaxis: { title: "6-Month Growth (%)", zeroline: true, zerolinecolor: "#64748B", gridcolor: "#1E293B" },
+        yaxis: { title: yTitle, gridcolor: "#1E293B" },
+        paper_bgcolor: "rgba(0,0,0,0)", plot_bgcolor: "rgba(0,0,0,0)",
+        font: { color: "#CBD5E1" }, margin: { l: 60, r: 20, t: 45, b: 45 }
+      }, { responsive: true });
+    }
+
+    function renderTable() {
+      const q = (document.getElementById("tableSearch").value || "").toLowerCase();
+      const rows = INDEX_DATA.filter(d => d.skill.toLowerCase().includes(q) || d.category.toLowerCase().includes(q));
+      document.getElementById("indexTableBody").innerHTML = rows.map(d => {
+        const badge = d.status_tier === "Booming" ? "bg-emerald-500/15 text-emerald-400"
+          : d.status_tier === "Stable" ? "bg-sky-500/15 text-sky-400"
+          : "bg-red-500/15 text-red-400";
+        return `
+          <tr class="hover:bg-slate-800/40">
+            <td class="py-2.5 px-3 font-semibold text-slate-100">${d.skill}</td>
+            <td class="py-2.5 px-3 text-slate-400">${d.category}</td>
+            <td class="py-2.5 px-3 text-sky-300 font-medium">${d.live_mentions_today ?? 0}</td>
+            <td class="py-2.5 px-3 ${d.hist_6m_growth_pct >= 0 ? 'text-emerald-400' : 'text-red-400'}">${d.hist_6m_growth_pct > 0 ? '+' : ''}${d.hist_6m_growth_pct}%</td>
+            <td class="py-2.5 px-3 ${d.pred_6m_growth_pct >= 0 ? 'text-emerald-400' : 'text-red-400'}">${d.pred_6m_growth_pct > 0 ? '+' : ''}${d.pred_6m_growth_pct}%</td>
+            <td class="py-2.5 px-3 text-slate-200">${formatSalary(d.avg_salary_k)}</td>
+            <td class="py-2.5 px-3 font-bold text-slate-100">${d.resilience_score}</td>
+            <td class="py-2.5 px-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${badge}">${d.status_tier}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    init();
+  </script>
+</body>
+</html>
