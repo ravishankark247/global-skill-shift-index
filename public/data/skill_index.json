@@ -1,0 +1,948 @@
+{
+  "generated_at": "2026-12-10 16:24 UTC",
+  "index": [
+    {
+      "skill": "AI Agents",
+      "category": "AI/ML",
+      "current_job_volume": 3029,
+      "forecast_6m_volume": 2893,
+      "hist_6m_growth_pct": 20.82,
+      "pred_6m_growth_pct": -4.48,
+      "avg_salary_k": 176.8,
+      "auto_risk": 0.1,
+      "val_mape_pct": 8.99,
+      "resilience_score": 94.1,
+      "status_tier": "Booming"
+    },
+    {
+      "skill": "LLM / RAG",
+      "category": "AI/ML",
+      "current_job_volume": 4306,
+      "forecast_6m_volume": 4194,
+      "hist_6m_growth_pct": 20.18,
+      "pred_6m_growth_pct": -2.59,
+      "avg_salary_k": 167.0,
+      "auto_risk": 0.12,
+      "val_mape_pct": 8.53,
+      "resilience_score": 91.8,
+      "status_tier": "Booming"
+    },
+    {
+      "skill": "Cybersecurity / AppSec",
+      "category": "Security",
+      "current_job_volume": 3773,
+      "forecast_6m_volume": 3314,
+      "hist_6m_growth_pct": 28.38,
+      "pred_6m_growth_pct": -12.14,
+      "avg_salary_k": 155.1,
+      "auto_risk": 0.13,
+      "val_mape_pct": 9.95,
+      "resilience_score": 90.9,
+      "status_tier": "Booming"
+    },
+    {
+      "skill": "Python",
+      "category": "Data",
+      "current_job_volume": 9046,
+      "forecast_6m_volume": 8729,
+      "hist_6m_growth_pct": 22.41,
+      "pred_6m_growth_pct": -3.49,
+      "avg_salary_k": 133.1,
+      "auto_risk": 0.22,
+      "val_mape_pct": 11.79,
+      "resilience_score": 82.5,
+      "status_tier": "Booming"
+    },
+    {
+      "skill": "Kubernetes",
+      "category": "Cloud/DevOps",
+      "current_job_volume": 1566,
+      "forecast_6m_volume": 1398,
+      "hist_6m_growth_pct": 21.87,
+      "pred_6m_growth_pct": -10.7,
+      "avg_salary_k": 152.0,
+      "auto_risk": 0.16,
+      "val_mape_pct": 7.13,
+      "resilience_score": 81.7,
+      "status_tier": "Booming"
+    },
+    {
+      "skill": "PyTorch",
+      "category": "AI/ML",
+      "current_job_volume": 1417,
+      "forecast_6m_volume": 1385,
+      "hist_6m_growth_pct": 8.42,
+      "pred_6m_growth_pct": -2.24,
+      "avg_salary_k": 153.4,
+      "auto_risk": 0.14,
+      "val_mape_pct": 6.92,
+      "resilience_score": 71.9,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "Rust",
+      "category": "Backend",
+      "current_job_volume": 2353,
+      "forecast_6m_volume": 2211,
+      "hist_6m_growth_pct": 8.38,
+      "pred_6m_growth_pct": -6.0,
+      "avg_salary_k": 163.5,
+      "auto_risk": 0.12,
+      "val_mape_pct": 9.27,
+      "resilience_score": 71.6,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "AWS",
+      "category": "Cloud/DevOps",
+      "current_job_volume": 6329,
+      "forecast_6m_volume": 5648,
+      "hist_6m_growth_pct": 15.96,
+      "pred_6m_growth_pct": -10.74,
+      "avg_salary_k": 146.2,
+      "auto_risk": 0.19,
+      "val_mape_pct": 5.59,
+      "resilience_score": 71.3,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "System Design",
+      "category": "Architecture",
+      "current_job_volume": 2220,
+      "forecast_6m_volume": 2124,
+      "hist_6m_growth_pct": 6.07,
+      "pred_6m_growth_pct": -4.3,
+      "avg_salary_k": 165.6,
+      "auto_risk": 0.11,
+      "val_mape_pct": 6.89,
+      "resilience_score": 70.8,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "Terraform",
+      "category": "Cloud/DevOps",
+      "current_job_volume": 3339,
+      "forecast_6m_volume": 3282,
+      "hist_6m_growth_pct": 9.33,
+      "pred_6m_growth_pct": -1.69,
+      "avg_salary_k": 145.6,
+      "auto_risk": 0.21,
+      "val_mape_pct": 5.01,
+      "resilience_score": 69.8,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "MLOps",
+      "category": "AI/ML",
+      "current_job_volume": 4327,
+      "forecast_6m_volume": 4164,
+      "hist_6m_growth_pct": 6.47,
+      "pred_6m_growth_pct": -3.75,
+      "avg_salary_k": 159.9,
+      "auto_risk": 0.15,
+      "val_mape_pct": 8.3,
+      "resilience_score": 69.3,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "Computer Vision",
+      "category": "AI/ML",
+      "current_job_volume": 3475,
+      "forecast_6m_volume": 3244,
+      "hist_6m_growth_pct": 10.28,
+      "pred_6m_growth_pct": -6.65,
+      "avg_salary_k": 147.8,
+      "auto_risk": 0.18,
+      "val_mape_pct": 5.4,
+      "resilience_score": 67.9,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "C++",
+      "category": "Backend",
+      "current_job_volume": 2840,
+      "forecast_6m_volume": 2643,
+      "hist_6m_growth_pct": 9.44,
+      "pred_6m_growth_pct": -6.91,
+      "avg_salary_k": 147.1,
+      "auto_risk": 0.16,
+      "val_mape_pct": 4.26,
+      "resilience_score": 66.8,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "Go (Golang)",
+      "category": "Backend",
+      "current_job_volume": 1880,
+      "forecast_6m_volume": 1776,
+      "hist_6m_growth_pct": 7.49,
+      "pred_6m_growth_pct": -5.53,
+      "avg_salary_k": 151.8,
+      "auto_risk": 0.17,
+      "val_mape_pct": 7.73,
+      "resilience_score": 66.4,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "dbt",
+      "category": "Data",
+      "current_job_volume": 2544,
+      "forecast_6m_volume": 2380,
+      "hist_6m_growth_pct": 12.97,
+      "pred_6m_growth_pct": -6.41,
+      "avg_salary_k": 132.7,
+      "auto_risk": 0.25,
+      "val_mape_pct": 8.56,
+      "resilience_score": 66.0,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "TypeScript",
+      "category": "Frontend",
+      "current_job_volume": 10630,
+      "forecast_6m_volume": 9913,
+      "hist_6m_growth_pct": 13.4,
+      "pred_6m_growth_pct": -6.74,
+      "avg_salary_k": 131.8,
+      "auto_risk": 0.31,
+      "val_mape_pct": 4.38,
+      "resilience_score": 64.5,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "NLP",
+      "category": "AI/ML",
+      "current_job_volume": 3486,
+      "forecast_6m_volume": 3308,
+      "hist_6m_growth_pct": 6.31,
+      "pred_6m_growth_pct": -5.08,
+      "avg_salary_k": 149.6,
+      "auto_risk": 0.19,
+      "val_mape_pct": 4.53,
+      "resilience_score": 64.1,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "SQL",
+      "category": "Data",
+      "current_job_volume": 9837,
+      "forecast_6m_volume": 9611,
+      "hist_6m_growth_pct": 11.15,
+      "pred_6m_growth_pct": -2.29,
+      "avg_salary_k": 120.0,
+      "auto_risk": 0.32,
+      "val_mape_pct": 4.47,
+      "resilience_score": 62.1,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "Node.js",
+      "category": "Backend",
+      "current_job_volume": 2702,
+      "forecast_6m_volume": 2647,
+      "hist_6m_growth_pct": 10.33,
+      "pred_6m_growth_pct": -2.03,
+      "avg_salary_k": 121.5,
+      "auto_risk": 0.36,
+      "val_mape_pct": 2.98,
+      "resilience_score": 60.6,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "Docker",
+      "category": "Cloud/DevOps",
+      "current_job_volume": 9100,
+      "forecast_6m_volume": 8850,
+      "hist_6m_growth_pct": 5.36,
+      "pred_6m_growth_pct": -2.74,
+      "avg_salary_k": 133.4,
+      "auto_risk": 0.2,
+      "val_mape_pct": 5.11,
+      "resilience_score": 60.4,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "FastAPI",
+      "category": "Backend",
+      "current_job_volume": 1228,
+      "forecast_6m_volume": 1176,
+      "hist_6m_growth_pct": 6.32,
+      "pred_6m_growth_pct": -4.22,
+      "avg_salary_k": 138.1,
+      "auto_risk": 0.25,
+      "val_mape_pct": 5.71,
+      "resilience_score": 60.3,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "GCP",
+      "category": "Cloud/DevOps",
+      "current_job_volume": 3799,
+      "forecast_6m_volume": 3600,
+      "hist_6m_growth_pct": 2.54,
+      "pred_6m_growth_pct": -5.23,
+      "avg_salary_k": 151.1,
+      "auto_risk": 0.18,
+      "val_mape_pct": 3.88,
+      "resilience_score": 59.5,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "Apache Airflow",
+      "category": "Data",
+      "current_job_volume": 1712,
+      "forecast_6m_volume": 1682,
+      "hist_6m_growth_pct": 3.57,
+      "pred_6m_growth_pct": -1.75,
+      "avg_salary_k": 133.7,
+      "auto_risk": 0.24,
+      "val_mape_pct": 4.65,
+      "resilience_score": 57.9,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "Pandas / NumPy",
+      "category": "Data",
+      "current_job_volume": 2961,
+      "forecast_6m_volume": 2943,
+      "hist_6m_growth_pct": 5.34,
+      "pred_6m_growth_pct": -0.58,
+      "avg_salary_k": 123.2,
+      "auto_risk": 0.3,
+      "val_mape_pct": 10.77,
+      "resilience_score": 57.1,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "Scikit-learn",
+      "category": "AI/ML",
+      "current_job_volume": 2589,
+      "forecast_6m_volume": 2588,
+      "hist_6m_growth_pct": 2.94,
+      "pred_6m_growth_pct": -0.01,
+      "avg_salary_k": 129.1,
+      "auto_risk": 0.28,
+      "val_mape_pct": 3.27,
+      "resilience_score": 56.4,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "Apache Spark",
+      "category": "Data",
+      "current_job_volume": 3285,
+      "forecast_6m_volume": 3237,
+      "hist_6m_growth_pct": -0.45,
+      "pred_6m_growth_pct": -1.45,
+      "avg_salary_k": 143.9,
+      "auto_risk": 0.21,
+      "val_mape_pct": 7.22,
+      "resilience_score": 56.2,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "CI/CD & GitHub Actions",
+      "category": "Cloud/DevOps",
+      "current_job_volume": 1252,
+      "forecast_6m_volume": 1203,
+      "hist_6m_growth_pct": 3.56,
+      "pred_6m_growth_pct": -3.84,
+      "avg_salary_k": 129.5,
+      "auto_risk": 0.26,
+      "val_mape_pct": 3.0,
+      "resilience_score": 54.3,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "Java / Spring",
+      "category": "Backend",
+      "current_job_volume": 2113,
+      "forecast_6m_volume": 1987,
+      "hist_6m_growth_pct": 6.77,
+      "pred_6m_growth_pct": -5.94,
+      "avg_salary_k": 124.2,
+      "auto_risk": 0.34,
+      "val_mape_pct": 6.68,
+      "resilience_score": 53.4,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "React / Next.js",
+      "category": "Frontend",
+      "current_job_volume": 9230,
+      "forecast_6m_volume": 8999,
+      "hist_6m_growth_pct": 3.34,
+      "pred_6m_growth_pct": -2.49,
+      "avg_salary_k": 129.7,
+      "auto_risk": 0.38,
+      "val_mape_pct": 5.52,
+      "resilience_score": 52.3,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "Power BI / Tableau",
+      "category": "Data",
+      "current_job_volume": 3357,
+      "forecast_6m_volume": 2965,
+      "hist_6m_growth_pct": 12.76,
+      "pred_6m_growth_pct": -11.67,
+      "avg_salary_k": 103.0,
+      "auto_risk": 0.44,
+      "val_mape_pct": 4.49,
+      "resilience_score": 48.2,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "TensorFlow",
+      "category": "AI/ML",
+      "current_job_volume": 1761,
+      "forecast_6m_volume": 1764,
+      "hist_6m_growth_pct": -7.41,
+      "pred_6m_growth_pct": 0.22,
+      "avg_salary_k": 137.7,
+      "auto_risk": 0.24,
+      "val_mape_pct": 4.25,
+      "resilience_score": 45.7,
+      "status_tier": "Stable"
+    },
+    {
+      "skill": "Automated Testing",
+      "category": "QA",
+      "current_job_volume": 3123,
+      "forecast_6m_volume": 2986,
+      "hist_6m_growth_pct": 0.77,
+      "pred_6m_growth_pct": -4.38,
+      "avg_salary_k": 115.6,
+      "auto_risk": 0.35,
+      "val_mape_pct": 5.03,
+      "resilience_score": 44.0,
+      "status_tier": "At-Risk / Saturating"
+    },
+    {
+      "skill": "Excel / VBA",
+      "category": "Data",
+      "current_job_volume": 1107,
+      "forecast_6m_volume": 1078,
+      "hist_6m_growth_pct": 2.12,
+      "pred_6m_growth_pct": -2.56,
+      "avg_salary_k": 76.5,
+      "auto_risk": 0.68,
+      "val_mape_pct": 4.21,
+      "resilience_score": 28.8,
+      "status_tier": "At-Risk / Saturating"
+    },
+    {
+      "skill": "PHP / WordPress",
+      "category": "Backend",
+      "current_job_volume": 668,
+      "forecast_6m_volume": 663,
+      "hist_6m_growth_pct": -7.09,
+      "pred_6m_growth_pct": -0.73,
+      "avg_salary_k": 80.8,
+      "auto_risk": 0.64,
+      "val_mape_pct": 1.8,
+      "resilience_score": 20.0,
+      "status_tier": "At-Risk / Saturating"
+    },
+    {
+      "skill": "HTML / CSS / jQuery",
+      "category": "Frontend",
+      "current_job_volume": 1121,
+      "forecast_6m_volume": 1097,
+      "hist_6m_growth_pct": -3.94,
+      "pred_6m_growth_pct": -2.05,
+      "avg_salary_k": 66.4,
+      "auto_risk": 0.74,
+      "val_mape_pct": 8.15,
+      "resilience_score": 16.7,
+      "status_tier": "At-Risk / Saturating"
+    },
+    {
+      "skill": "Manual QA Testing",
+      "category": "QA",
+      "current_job_volume": 565,
+      "forecast_6m_volume": 570,
+      "hist_6m_growth_pct": -13.21,
+      "pred_6m_growth_pct": 0.97,
+      "avg_salary_k": 65.4,
+      "auto_risk": 0.78,
+      "val_mape_pct": 4.45,
+      "resilience_score": 5.5,
+      "status_tier": "At-Risk / Saturating"
+    }
+  ],
+  "roles": {
+    "Data Scientist": [
+      "Python",
+      "SQL",
+      "Pandas / NumPy",
+      "Scikit-learn",
+      "PyTorch",
+      "LLM / RAG",
+      "NLP",
+      "MLOps",
+      "AWS",
+      "Apache Spark"
+    ],
+    "ML / AI Engineer": [
+      "Python",
+      "PyTorch",
+      "LLM / RAG",
+      "AI Agents",
+      "MLOps",
+      "FastAPI",
+      "Docker",
+      "Kubernetes",
+      "AWS",
+      "System Design"
+    ],
+    "Data Engineer": [
+      "Python",
+      "SQL",
+      "Apache Spark",
+      "dbt",
+      "Apache Airflow",
+      "AWS",
+      "GCP",
+      "Docker",
+      "Terraform",
+      "System Design"
+    ],
+    "Full-Stack / SDE": [
+      "TypeScript",
+      "React / Next.js",
+      "Python",
+      "FastAPI",
+      "Node.js",
+      "SQL",
+      "Docker",
+      "AWS",
+      "CI/CD & GitHub Actions",
+      "System Design"
+    ],
+    "Backend / Systems Engineer": [
+      "Go (Golang)",
+      "Rust",
+      "C++",
+      "Python",
+      "SQL",
+      "Docker",
+      "Kubernetes",
+      "AWS",
+      "System Design",
+      "Cybersecurity / AppSec"
+    ]
+  },
+  "taxonomy": {
+    "PyTorch": {
+      "category": "AI/ML",
+      "aliases": [
+        "pytorch",
+        "torch"
+      ],
+      "auto_risk": 0.14,
+      "base_salary_k": 148,
+      "trend_slope": 0.042
+    },
+    "LLM / RAG": {
+      "category": "AI/ML",
+      "aliases": [
+        "llm",
+        "rag",
+        "langchain",
+        "llamaindex",
+        "retrieval augmented",
+        "generative ai",
+        "genai"
+      ],
+      "auto_risk": 0.12,
+      "base_salary_k": 162,
+      "trend_slope": 0.068
+    },
+    "AI Agents": {
+      "category": "AI/ML",
+      "aliases": [
+        "ai agents",
+        "agentic",
+        "langgraph",
+        "autogen",
+        "crewai",
+        "mcp"
+      ],
+      "auto_risk": 0.1,
+      "base_salary_k": 168,
+      "trend_slope": 0.085
+    },
+    "MLOps": {
+      "category": "AI/ML",
+      "aliases": [
+        "mlops",
+        "mlflow",
+        "kubeflow",
+        "model deployment",
+        "sagemaker",
+        "vertex ai"
+      ],
+      "auto_risk": 0.15,
+      "base_salary_k": 152,
+      "trend_slope": 0.052
+    },
+    "Scikit-learn": {
+      "category": "AI/ML",
+      "aliases": [
+        "scikit-learn",
+        "sklearn",
+        "scikit learn"
+      ],
+      "auto_risk": 0.28,
+      "base_salary_k": 128,
+      "trend_slope": 0.015
+    },
+    "Computer Vision": {
+      "category": "AI/ML",
+      "aliases": [
+        "computer vision",
+        "opencv",
+        "yolo",
+        "image segmentation"
+      ],
+      "auto_risk": 0.18,
+      "base_salary_k": 145,
+      "trend_slope": 0.031
+    },
+    "NLP": {
+      "category": "AI/ML",
+      "aliases": [
+        "nlp",
+        "natural language processing",
+        "transformers",
+        "huggingface",
+        "spacy"
+      ],
+      "auto_risk": 0.19,
+      "base_salary_k": 144,
+      "trend_slope": 0.036
+    },
+    "TensorFlow": {
+      "category": "AI/ML",
+      "aliases": [
+        "tensorflow",
+        "keras"
+      ],
+      "auto_risk": 0.24,
+      "base_salary_k": 138,
+      "trend_slope": -0.012
+    },
+    "Python": {
+      "category": "Data",
+      "aliases": [
+        "python",
+        "python3"
+      ],
+      "auto_risk": 0.22,
+      "base_salary_k": 132,
+      "trend_slope": 0.025
+    },
+    "SQL": {
+      "category": "Data",
+      "aliases": [
+        "sql",
+        "postgresql",
+        "postgres",
+        "mysql",
+        "bigquery",
+        "snowflake sql"
+      ],
+      "auto_risk": 0.32,
+      "base_salary_k": 118,
+      "trend_slope": 0.012
+    },
+    "Apache Spark": {
+      "category": "Data",
+      "aliases": [
+        "spark",
+        "pyspark",
+        "apache spark",
+        "databricks"
+      ],
+      "auto_risk": 0.21,
+      "base_salary_k": 142,
+      "trend_slope": 0.028
+    },
+    "dbt": {
+      "category": "Data",
+      "aliases": [
+        "dbt",
+        "data build tool"
+      ],
+      "auto_risk": 0.25,
+      "base_salary_k": 134,
+      "trend_slope": 0.034
+    },
+    "Apache Airflow": {
+      "category": "Data",
+      "aliases": [
+        "airflow",
+        "apache airflow",
+        "orchestration"
+      ],
+      "auto_risk": 0.24,
+      "base_salary_k": 136,
+      "trend_slope": 0.022
+    },
+    "Power BI / Tableau": {
+      "category": "Data",
+      "aliases": [
+        "power bi",
+        "powerbi",
+        "tableau",
+        "looker"
+      ],
+      "auto_risk": 0.44,
+      "base_salary_k": 102,
+      "trend_slope": 0.004
+    },
+    "Excel / VBA": {
+      "category": "Data",
+      "aliases": [
+        "excel",
+        "vba",
+        "spreadsheets"
+      ],
+      "auto_risk": 0.68,
+      "base_salary_k": 78,
+      "trend_slope": -0.038
+    },
+    "Pandas / NumPy": {
+      "category": "Data",
+      "aliases": [
+        "pandas",
+        "numpy"
+      ],
+      "auto_risk": 0.3,
+      "base_salary_k": 122,
+      "trend_slope": 0.014
+    },
+    "Docker": {
+      "category": "Cloud/DevOps",
+      "aliases": [
+        "docker",
+        "containers",
+        "containerization"
+      ],
+      "auto_risk": 0.2,
+      "base_salary_k": 135,
+      "trend_slope": 0.024
+    },
+    "Kubernetes": {
+      "category": "Cloud/DevOps",
+      "aliases": [
+        "kubernetes",
+        "k8s",
+        "helm"
+      ],
+      "auto_risk": 0.16,
+      "base_salary_k": 150,
+      "trend_slope": 0.038
+    },
+    "AWS": {
+      "category": "Cloud/DevOps",
+      "aliases": [
+        "aws",
+        "amazon web services",
+        "ec2",
+        "s3",
+        "lambda"
+      ],
+      "auto_risk": 0.19,
+      "base_salary_k": 144,
+      "trend_slope": 0.029
+    },
+    "GCP": {
+      "category": "Cloud/DevOps",
+      "aliases": [
+        "gcp",
+        "google cloud",
+        "cloud run"
+      ],
+      "auto_risk": 0.18,
+      "base_salary_k": 146,
+      "trend_slope": 0.035
+    },
+    "Terraform": {
+      "category": "Cloud/DevOps",
+      "aliases": [
+        "terraform",
+        "iac",
+        "infrastructure as code"
+      ],
+      "auto_risk": 0.21,
+      "base_salary_k": 143,
+      "trend_slope": 0.032
+    },
+    "CI/CD & GitHub Actions": {
+      "category": "Cloud/DevOps",
+      "aliases": [
+        "ci/cd",
+        "github actions",
+        "jenkins",
+        "gitlab ci"
+      ],
+      "auto_risk": 0.26,
+      "base_salary_k": 128,
+      "trend_slope": 0.019
+    },
+    "FastAPI": {
+      "category": "Backend",
+      "aliases": [
+        "fastapi"
+      ],
+      "auto_risk": 0.25,
+      "base_salary_k": 134,
+      "trend_slope": 0.044
+    },
+    "Rust": {
+      "category": "Backend",
+      "aliases": [
+        "rust",
+        "rustlang"
+      ],
+      "auto_risk": 0.12,
+      "base_salary_k": 158,
+      "trend_slope": 0.056
+    },
+    "Go (Golang)": {
+      "category": "Backend",
+      "aliases": [
+        "golang",
+        "go lang"
+      ],
+      "auto_risk": 0.17,
+      "base_salary_k": 149,
+      "trend_slope": 0.037
+    },
+    "Node.js": {
+      "category": "Backend",
+      "aliases": [
+        "node.js",
+        "nodejs",
+        "express.js"
+      ],
+      "auto_risk": 0.36,
+      "base_salary_k": 122,
+      "trend_slope": 0.005
+    },
+    "Java / Spring": {
+      "category": "Backend",
+      "aliases": [
+        "java",
+        "spring boot",
+        "springboot"
+      ],
+      "auto_risk": 0.34,
+      "base_salary_k": 129,
+      "trend_slope": 0.002
+    },
+    "C++": {
+      "category": "Backend",
+      "aliases": [
+        "c++",
+        "cpp"
+      ],
+      "auto_risk": 0.16,
+      "base_salary_k": 146,
+      "trend_slope": 0.018
+    },
+    "PHP / WordPress": {
+      "category": "Backend",
+      "aliases": [
+        "php",
+        "wordpress",
+        "laravel"
+      ],
+      "auto_risk": 0.64,
+      "base_salary_k": 82,
+      "trend_slope": -0.045
+    },
+    "TypeScript": {
+      "category": "Frontend",
+      "aliases": [
+        "typescript",
+        "ts"
+      ],
+      "auto_risk": 0.31,
+      "base_salary_k": 130,
+      "trend_slope": 0.029
+    },
+    "React / Next.js": {
+      "category": "Frontend",
+      "aliases": [
+        "react",
+        "reactjs",
+        "next.js",
+        "nextjs"
+      ],
+      "auto_risk": 0.38,
+      "base_salary_k": 126,
+      "trend_slope": 0.016
+    },
+    "HTML / CSS / jQuery": {
+      "category": "Frontend",
+      "aliases": [
+        "jquery",
+        "bootstrap",
+        "html/css"
+      ],
+      "auto_risk": 0.74,
+      "base_salary_k": 72,
+      "trend_slope": -0.058
+    },
+    "Cybersecurity / AppSec": {
+      "category": "Security",
+      "aliases": [
+        "cybersecurity",
+        "appsec",
+        "devsecops",
+        "penetration testing",
+        "soc"
+      ],
+      "auto_risk": 0.13,
+      "base_salary_k": 152,
+      "trend_slope": 0.049
+    },
+    "Manual QA Testing": {
+      "category": "QA",
+      "aliases": [
+        "manual testing",
+        "manual qa",
+        "black box testing"
+      ],
+      "auto_risk": 0.78,
+      "base_salary_k": 66,
+      "trend_slope": -0.062
+    },
+    "Automated Testing": {
+      "category": "QA",
+      "aliases": [
+        "playwright",
+        "cypress",
+        "selenium",
+        "pytest"
+      ],
+      "auto_risk": 0.35,
+      "base_salary_k": 115,
+      "trend_slope": 0.018
+    },
+    "System Design": {
+      "category": "Architecture",
+      "aliases": [
+        "system design",
+        "distributed systems",
+        "microservices",
+        "kafka"
+      ],
+      "auto_risk": 0.11,
+      "base_salary_k": 160,
+      "trend_slope": 0.041
+    }
+  }
+}
